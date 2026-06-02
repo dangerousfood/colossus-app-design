@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Colossus — iOS App</title>
+<link rel="stylesheet" href="styles/base.css" />
+<link rel="stylesheet" href="styles/app.css" />
+<style>
+  html, body { margin: 0; height: 100%; background: #ece9e4; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="screens/ui.jsx"></script>
+<script type="text/babel" src="screens/auth.jsx"></script>
+<script type="text/babel" src="screens/cardholder_onboarding.jsx"></script>
+<script type="text/babel" src="screens/cardholder_app.jsx"></script>
+<script type="text/babel" src="screens/merchant_onboarding.jsx"></script>
+<script type="text/babel" src="screens/merchant_app.jsx"></script>
+<script type="text/babel" src="screens/home_variants.jsx"></script>
+
+<script type="text/babel">
+  const W = 448, H = 916;
+
+  function App() {
+    return (
+      <DesignCanvas>
+        <DCSection id="auth" title="Sign in" subtitle="Apple · Google · Sign-In with Ethereum — shared entry for both cardholders and merchants">
+          <DCArtboard width={W} height={H} id="splash" label="Splash / Login"><SplashLogin /></DCArtboard>
+          <DCArtboard width={W} height={H} id="apple" label="Apple login"><AppleAuth /></DCArtboard>
+          <DCArtboard width={W} height={H} id="google" label="Google login"><GoogleAuth /></DCArtboard>
+          <DCArtboard width={W} height={H} id="wc" label="WalletConnect login"><WalletConnectAuth /></DCArtboard>
+        </DCSection>
+
+        <DCSection id="ch-onb" title="Cardholder · Onboarding" subtitle="New cardholder: fund → choose source → order card → provision Apple Pay">
+          <DCArtboard width={W} height={H} id="addfunds" label="Add funds"><AddFunds /></DCArtboard>
+          <DCArtboard width={W} height={H} id="fundsrc" label="Funding source"><FundingSource /></DCArtboard>
+          <DCArtboard width={W} height={H} id="plaid" label="Plaid · link bank"><PlaidLink /></DCArtboard>
+          <DCArtboard width={W} height={H} id="order" label="Order card"><OrderCard /></DCArtboard>
+          <DCArtboard width={W} height={H} id="provision" label="Push to Apple Pay"><ProvisionApplePay /></DCArtboard>
+        </DCSection>
+
+        <DCSection id="ch-app" title="Cardholder · App" subtitle="Home, transfers, and full card operations">
+          <DCArtboard width={W} height={H} id="ch-home" label="Home · Balance"><CardholderHome /></DCArtboard>
+          <DCArtboard width={W} height={H} id="ch-transfer" label="Transfer"><Transfer /></DCArtboard>
+          <DCArtboard width={W} height={H} id="cardops" label="Card ops"><CardOps /></DCArtboard>
+          <DCArtboard width={W} height={H} id="enroll" label="Add card · tap to enroll"><TapToEnroll /></DCArtboard>
+          <DCArtboard width={W} height={H} id="pin" label="Change PIN"><ChangePIN /></DCArtboard>
+          <DCArtboard width={W} height={H} id="limits" label="Card limits"><CardLimits /></DCArtboard>
+          <DCArtboard width={W} height={H} id="txns" label="Transactions"><Transactions /></DCArtboard>
+          <DCArtboard width={W} height={H} id="txn" label="Transaction detail"><TransactionDetail /></DCArtboard>
+        </DCSection>
+
+        <DCSection id="mr-onb" title="Merchant · Onboarding" subtitle="The hidden side — unlocked only by scanning a terminal QR. Set payouts, rules, cadence, then claim the terminal.">
+          <DCArtboard width={W} height={H} id="scan-gate" label="Scan terminal (the gate)"><ScanTerminalQR /></DCArtboard>
+          <DCArtboard width={W} height={H} id="payout-dest" label="Payout destination"><PayoutDestination /></DCArtboard>
+          <DCArtboard width={W} height={H} id="min-txn" label="Minimum transaction"><MinTransaction /></DCArtboard>
+          <DCArtboard width={W} height={H} id="cadence" label="Payout cadence"><PayoutCadence /></DCArtboard>
+          <DCArtboard width={W} height={H} id="threshold" label="Payout threshold"><PayoutThreshold /></DCArtboard>
+          <DCArtboard width={W} height={H} id="add-terminal" label="Add terminal"><AddTerminal /></DCArtboard>
+        </DCSection>
+
+        <DCSection id="mr-app" title="Merchant · App" subtitle="Settled balance, terminal management, payouts, metrics, and refunds">
+          <DCArtboard width={W} height={H} id="mr-home" label="Home · Settled balance"><MerchantHome /></DCArtboard>
+          <DCArtboard width={W} height={H} id="terminals" label="Terminals"><TerminalsList /></DCArtboard>
+          <DCArtboard width={W} height={H} id="terminal-detail" label="Terminal detail"><TerminalDetail /></DCArtboard>
+          <DCArtboard width={W} height={H} id="scan-setup" label="Add terminal · scan"><ScanQRSetup /></DCArtboard>
+          <DCArtboard width={W} height={H} id="instructions" label="Setup instructions"><ScanInstructions /></DCArtboard>
+          <DCArtboard width={W} height={H} id="payout" label="Payout"><Payout /></DCArtboard>
+          <DCArtboard width={W} height={H} id="metrics" label="Metrics"><Metrics /></DCArtboard>
+          <DCArtboard width={W} height={H} id="refund" label="Transaction · refund"><TransactionDetail merchant /></DCArtboard>
+        </DCSection>
+
+        <DCSection id="variants" title="Home screen — variations" subtitle="Three directions for the most-used screen. Card-forward, editorial big-number, and halftone hero.">
+          <DCArtboard width={W} height={H} id="v-card" label="A · Card-forward"><CardholderHome /></DCArtboard>
+          <DCArtboard width={W} height={H} id="v-number" label="B · Big number"><HomeVarBigNumber /></DCArtboard>
+          <DCArtboard width={W} height={H} id="v-halftone" label="C · Halftone hero"><HomeVarHalftone /></DCArtboard>
+        </DCSection>
+      </DesignCanvas>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

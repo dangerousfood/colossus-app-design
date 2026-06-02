@@ -1,0 +1,51 @@
+/* ===== Colossus — fonts & design tokens ===== */
+@font-face {
+  font-family: "Memoir";
+  src: url("../fonts/Memoir.otf") format("opentype"),
+       url("../fonts/Memoir.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap");
+
+:root {
+  /* strict two-color system */
+  --ink: #000000;
+  --paper: #ffffff;
+  /* derived neutrals — kept near-zero chroma */
+  --ink-90: #111111;
+  --ink-60: #6b6b6b;
+  --ink-45: #8f8f8f;
+  --ink-30: #b8b8b8;
+  --ink-15: #e4e4e4;
+  --ink-08: #efefef;
+  --ink-04: #f6f6f6;
+  --line: #e6e6e6;
+
+  --display: "Memoir", "Times New Roman", serif;
+  --ui: "Figtree", system-ui, -apple-system, sans-serif;
+
+  /* iPhone 16 Pro logical points */
+  --screen-w: 402px;
+  --screen-h: 874px;
+  --radius-device: 56px;
+}
+
+* { box-sizing: border-box; }
+
+.col-screen {
+  font-family: var(--ui);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.display { font-family: var(--display); letter-spacing: -0.01em; line-height: 0.98; }
+.mono-tag {
+  font-family: var(--ui);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 10px;
+}
+.tabnum { font-variant-numeric: tabular-nums; }
